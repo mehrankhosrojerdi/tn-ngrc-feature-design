@@ -1,0 +1,72 @@
+cff-version: 1.2.0
+title: >-
+  Next Generation Reservoir Computing with Learnable Tensor
+  Network Features — code
+message: >-
+  If you use this software, please cite the accompanying article
+  and this repository; if you use the data, cite the article and
+  the data record (doi:10.5281/zenodo.24830191).
+type: software
+authors:
+  - given-names: Mehran
+    family-names: Khosrojerdi
+    email: Mehran.Khosrojerdi@fri.uni-lj.si
+    orcid: https://orcid.org/0000-0002-1974-9842
+    affiliation: >-
+      Department of Computer and Information Science,
+      University of Ljubljana
+  - given-names: Bojan
+    family-names: Žunkovič
+    orcid: https://orcid.org/0000-0002-5085-2506
+    affiliation: >-
+      Department of Computer and Information Science,
+      University of Ljubljana
+abstract: >-
+  Reference implementation of TN-NG-RC, next-generation reservoir
+  computing whose polynomial feature library is written as a ring of
+  trainable tensor cores (started exactly at NG-RC, or from a local
+  start), the NG-RC baselines it is compared with, and the three
+  experiments of the accompanying article: the sampling interval on
+  Lorenz 63, the delay depth on the double-scroll circuit, and the
+  system size on Lorenz 96. Their data are archived on Zenodo
+  (doi:10.5281/zenodo.24830191).
+license: MIT
+repository-code: https://github.com/mehrankhosrojerdi/tn-ngrc-feature-design
+url: https://github.com/mehrankhosrojerdi/tn-ngrc-feature-design
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24830191
+    description: >-
+      The data of the three experiments, archived on Zenodo
+      (download_data.py fetches them).
+# TODO before publication: add `version:` / `date-released:` (and a `doi:`
+# of the code) once a tagged release is archived.
+references:
+  - type: article
+    title: >-
+      Next Generation Reservoir Computing with Learnable Tensor
+      Network Features
+    authors:
+      - given-names: Mehran
+        family-names: Khosrojerdi
+      - given-names: Bojan
+        family-names: Žunkovič
+    # TODO: journal, year, volume, pages and DOI once accepted.
+  - type: data
+    title: >-
+      Next Generation Reservoir Computing with Learnable Tensor
+      Network Features — data
+    authors:
+      - given-names: Mehran
+        family-names: Khosrojerdi
+        orcid: https://orcid.org/0000-0002-1974-9842
+      - given-names: Bojan
+        family-names: Žunkovič
+        orcid: https://orcid.org/0000-0002-5085-2506
+    doi: 10.5281/zenodo.24830191
+    version: v1.0
+    year: 2026
+    publisher:
+      name: Zenodo
+    license: CC-BY-4.0
+    url: https://doi.org/10.5281/zenodo.24830191

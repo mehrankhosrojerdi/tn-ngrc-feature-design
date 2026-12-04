@@ -1,0 +1,19 @@
+# Python caches
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints/
+
+# The data of the notebooks are on Zenodo (https://doi.org/10.5281/zenodo.24830191), not in git:
+# python download_data.py puts them here; */cluster/job.sh writes them here
+Lorenz63/L63-data/
+DoubleScroll/DS-data/
+Lorenz96/L96-data/
+/*-data.zip
+
+# Cluster runs (*/cluster/job.sh): logs
+*/cluster/logs/

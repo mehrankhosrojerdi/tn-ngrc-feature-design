@@ -1,0 +1,17 @@
+# Runtime dependencies of src/ (the three model files), the cluster drivers and the
+# three notebooks.  No tensor-network library is needed: the rings of src/ are
+# contracted explicitly (numpy, and torch for the training).
+#
+# Lower bounds are the versions the code is written against; the pinned column
+# in the comment is the version the article's results were produced with.
+
+numpy>=1.24          # produced with 2.4.5
+scipy>=1.10          # produced with 1.17.1
+matplotlib>=3.7      # produced with 3.10.9
+
+# TN-NG-RC training (src/tnngrc_model.py, src/tnngrc_local_model.py; CPU, or CUDA / MPS GPUs)
+torch>=2.0
+
+# Notebooks only (not needed to run the drivers in */cluster/)
+jupyterlab>=4.0
+ipykernel>=6.0
