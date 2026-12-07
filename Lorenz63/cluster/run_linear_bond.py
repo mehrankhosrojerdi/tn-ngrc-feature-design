@@ -1,45 +1,5 @@
 #!/usr/bin/env python3
-"""
-Lorenz 63: TN-NG-RC (src/tnngrc_model.py, started at NG-RC of src/ngrc_model.py)
-against NG-RC over the sweep of the sampling interval: dt = linspace(0.001, 0.1, 20) (idt 0-19, the NG-RC
-article's grid) and its extension linspace(0.1, 0.2, 20)[1:] (idt 20-38), x 20 windows each.
 
-Per case (dt, window):
-  0. Truth: solve_ivp's RK45 at its default tolerance from Y0, as in the NG-RC article, sampled
-     every dt (--truth tight: DOP853 at rtol = atol = 1e-12).
-  1. NG-RC: the window holds x_t, x_{t-dt}, x_{t-2dt} of x, y and z (L = 3 points per variable,
-     9 entries).  Quadratic library (constant + 9 + 45 = 55 columns), each column standardised on
-     the training data; ridge beta by walk-forward validation (fits of the training length ending
-     10, 20 and 30 t.u. before the end of training, each scored by a 10 t.u. free run; grid
-     1e-14 ... 1 and a quarter-decade refinement; ranked by the mean validation VPT at theta = 0.4,
-     then by the NRMSE area, then by the larger beta); W_out = the ridge solution.
-  2. TN-NG-RC at NG-RC: local map (1, z, z^2) on the z-scored entries, chi = d + 2 = 11, the cores
-     of the pdf construction, B = M W^T: TN-NG-RC equals NG-RC (checked: features, increments,
-     free run).
-  3. Training at NG-RC's lambda (tnngrc_model.train_alternating): rounds of {100 SGD steps on the
-     cores with B fixed, B = the exact ridge solution}; a round that raises the objective is
-     undone; stop when it improves by less than --tol over --patience rounds, after --max-rounds
-     (1500), or at the time budget.
-  4. Free runs of 40 t.u. from the last training input; VPT = the time until the NRMSE (RMS error
-     over x, y, z / the truth's RMS standard deviation) first exceeds theta, theta = 0.2, 0.4, 0.6,
-     0.8, for NG-RC, the TN at the start and the trained TN (also at saved rounds).
-
-Window w trains on [30 + 10 w, 60 + 10 w] t.u.  Above dt = 0.117 a window has fewer than 256 training pairs,
-and every SGD step uses all of them.
-
-Output: <outdir>/dtXX_wYY.json (scores, settings, convergence) and .npz (test truth and free runs as
-float32, trained A and B, A0, B0, M, the readout matrices, the training history).
-<outdir>/config.json fixes the variant.  A group (one array task on the cluster) is one dt with
-its 20 windows: --group idt.
-
-    python run_linear_bond.py --check
-    python run_linear_bond.py --cases 5:3 12:8 19:13                  # idt:window, locally
-    python run_linear_bond.py --groups 20-38 --workers 18 --device mps --gpu-workers 8 \
-        --outdir ../L63-data/cluster_results_tnngrc_0.1_to_0.2            # a laptop: 8 cases on its GPU, 10 on CPUs
-    (the whole sweep on a SLURM cluster: job.sh)
-    python run_linear_bond.py --group 16 --workers 10 --device cuda --outdir ../L63-data/cluster_results_tnngrc_0.0_to_0.1
-    python run_linear_bond.py --status --outdir ../L63-data/cluster_results_tnngrc_0.0_to_0.1
-"""
 import os
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
            "NUMEXPR_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
