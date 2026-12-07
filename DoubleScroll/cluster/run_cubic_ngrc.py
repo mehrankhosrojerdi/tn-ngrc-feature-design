@@ -1,19 +1,5 @@
 #!/usr/bin/env python3
-"""
-Double scroll: the article's NG-RC (Gauthier et al. 2021, Eq. 10) on the cases of the linear-bond
-sweep (run_linear_bond.py), as a second baseline next to the quadratic NG-RC.
 
-Library: odd in the state, as the double scroll -- the window entries (linear part) and all their
-cubic monomials x_i x_j x_l (i <= j <= l); no constant, no quadratic terms (62 features at k = 1,
-the article's window of two points).  Each column is scaled by its standard deviation over the
-fit pairs (not centred: centring breaks the odd symmetry).  Everything else is the sweep's: the
-variable-major window of k delays, the same windows, the relative ridge beta * trace(F F^T) / p
-chosen by the same walk-forward (run_linear_bond.select_beta), a 200 t.u. free run, the VPT at
-theta = 0.2, 0.4, 0.6, 0.8.  The ridge is solved in the dual (the kernel of the n <= 800 fit
-pairs), so k = 20 (43 743 features) stays cheap.
-
-    python run_cubic_ngrc.py --kmin 1 --kmax 20 --procs 8
-"""
 import os
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
     os.environ.setdefault(_v, "1")

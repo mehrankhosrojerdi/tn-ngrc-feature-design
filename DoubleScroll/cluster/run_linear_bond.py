@@ -1,40 +1,5 @@
 #!/usr/bin/env python3
-"""
-Double scroll: TN-NG-RC (src/tnngrc_model.py, started at NG-RC of src/ngrc_model.py)
-against NG-RC over the sweep of the delay depth: k = 1 ... 20 delays x 20 windows = 400 cases.
 
-Per case (k, window):
-  0. Truth: the stored RK45 (rtol = atol = 1e-12) trajectory of the sweep (--truth), sampled every
-     dt = 0.25; never integrated again.
-  1. NG-RC: the window holds x_t ... x_{t-k dt} of V1, V2 and I (L = k + 1 points per variable,
-     d = 3L entries, variable-major).  Quadratic library: the constant, the d entries and all their
-     squares and pairwise products, 1 + d + d(d + 1)/2 columns (28 at k = 1, 2080 at k = 20), each
-     standardised on the training data; ridge beta by walk-forward validation (3 blocks of 25 t.u.,
-     grid 1e-14 ... 1 and a quarter-decade refinement; ranked by the mean validation VPT at
-     theta = 0.4, then by the NRMSE area, then by the larger beta); W_out = the ridge solution.
-  2. TN-NG-RC at NG-RC: one site per window entry, z-scored, local map (1, z, z^2); chi = d + 2
-     (8 at k = 1, 65 at k = 20); the cores of the pdf construction; B = M W^T: TN-NG-RC equals NG-RC
-     (checked: features, increments, free run).
-  3. Training at NG-RC's lambda (tnngrc_model.train_alternating): rounds of {100 SGD steps on the
-     cores with B fixed, B = the exact ridge solution}; a round that raises the objective is undone;
-     stop when it improves by less than --tol over --patience rounds, after --max-rounds (1500), or
-     at the time budget.
-  4. Free runs of 200 t.u. (800 steps) from the last training input; VPT = the time until the NRMSE
-     first exceeds theta (a non-finite step counts as a crossing), theta = 0.2, 0.4, 0.6, 0.8, for
-     NG-RC, the TN at the start and the trained TN (also at saved rounds).
-
-Window w trains on [100 + 10 w, 300 + 10 w] t.u. (800 pairs).
-
-Output: <outdir>/kXX_wYY.json (scores, settings, convergence) and .npz (test truth and free runs as
-float32, trained A and B, B0, M, the readout matrices, the training history).
-<outdir>/config.json fixes the variant.  A group (one array task on the cluster) is one k with its
-20 windows: --group g runs k = 20 - g (the largest k first).
-
-    python run_linear_bond.py --check
-    python run_linear_bond.py --cases 1:0 6:3                          # k:window, locally
-    python run_linear_bond.py --group 0 --workers 10 --device cuda --outdir ../DS-data/cluster_results_tnngrc
-    python run_linear_bond.py --status --outdir ../DS-data/cluster_results_tnngrc
-"""
 import os
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
            "NUMEXPR_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
